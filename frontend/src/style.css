@@ -341,6 +341,19 @@ circle.chart-dot.visible[data-color='--ul-color'] {
   border: 2px solid var(--header-modal-bg);
 }
 
+.details-table th,
+.details-table th:first-child,
+.details-table th:last-child {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  font-size: 0.9em;
+  font-weight: bold;
+  text-transform: uppercase;
+  background: var(--header-modal-bg);
+  opacity: 1;
+}
+
 .details-table th:first-child,
 .details-table td:first-child {
   text-align: left;
@@ -354,19 +367,6 @@ circle.chart-dot.visible[data-color='--ul-color'] {
 .details-table th:not(:last-child),
 .details-table td:not(:last-child) {
   border-right: 2px solid var(--header-modal-bg);
-}
-
-.details-table th:first-child,
-.details-table th:last-child,
-.details-table th {
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  font-size: 0.9em;
-  font-weight: bold;
-  text-transform: uppercase;
-  background: var(--header-modal-bg);
-  opacity: 1;
 }
 
 .details-method-name {
@@ -784,6 +784,11 @@ div.testGroup {
   font-size: 1.2rem;
 }
 
+.close-btn {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
 .icon-btn-ghost:hover,
 .close-btn:hover {
   color: var(--h1-color);
@@ -797,11 +802,6 @@ div.testGroup {
 
 .icon-btn-ghost.copied {
   color: var(--dl-color);
-}
-
-.close-btn {
-  font-size: 1.4rem;
-  line-height: 1;
 }
 
 .modal-body {
@@ -1048,17 +1048,17 @@ div.testGroup {
     opacity 0.2s;
 }
 
-.btn-primary:hover,
-.btn-secondary:hover {
-  opacity: 0.9;
-}
-
 .btn-primary {
   background-color: var(--dl-color);
 }
 
 .btn-secondary {
   background-color: var(--ul-color);
+}
+
+.btn-primary:hover,
+.btn-secondary:hover {
+  opacity: 0.9;
 }
 
 .icon-btn svg {
