@@ -1,11 +1,11 @@
-FROM --platform=$BUILDPLATFORM node:26-alpine3.24@sha256:ef24c5053d50fdc3e4e56eb4e7ddb7861874ab0fdc797046ba897581deb8e868 AS frontend-builder
+FROM --platform=$BUILDPLATFORM node:26-alpine3.25@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e AS frontend-builder
 WORKDIR /app
 COPY frontend/package.json frontend/package-lock.json frontend/
 RUN npm --prefix frontend ci --ignore-scripts
 COPY frontend/ frontend/
 RUN npm --prefix frontend run build
 
-FROM --platform=$BUILDPLATFORM golang:1.27.4-alpine3.24@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS backend-builder
+FROM --platform=$BUILDPLATFORM golang:1.27.5-alpine3.25@sha256:373193bcdbf03ded14f4fce730caddd5fd877bebf719d7829c50a75589e45c8d AS backend-builder
 WORKDIR /app
 COPY go.mod ./
 RUN go mod download
